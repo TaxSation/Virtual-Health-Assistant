@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Health Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <div class="container input-section">
+        <h1>🩺 Virtual Health Assistant</h1>
+        <p>Enter patient details and symptoms.</p>
+
+        <div class="patient-info">
+          <input
+            type="text"
+            id="patientId"
+            placeholder="Patient ID (e.g., P-101)"
+            required
+          />
+          <input type="number" id="patientAge" placeholder="Age" required />
+          <select id="patientGender">
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="input-area">
+          <input
+            id="symptom"
+            placeholder="Type a symptom..."
+            onkeypress="handleEnter(event)"
+          />
+          <button onclick="addSymptom()">Add</button>
+        </div>
+
+        <div class="symptom-tags" id="symptomList"></div>
+
+        <div class="reference-section">
+          <p class="reference-title">Available Symptoms (Click to add):</p>
+          <div id="availableSymptoms" class="available-symptoms-list"></div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="diagnose-btn" onclick="diagnose()">
+            Run Diagnosis
+          </button>
+          <button class="report-btn" onclick="goToReport()">
+            View Patient Report
+          </button>
+        </div>
+      </div>
+
+      <div class="results-section" id="resultsArea"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

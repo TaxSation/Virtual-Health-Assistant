@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Diagnosis Report</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container report-container">
+      <button class="back-btn" onclick="window.location.href='/'">← Back to Checker</button>
+      
+      <h1>📋 Patient Diagnosis Report</h1>
+      <p>Summary of all diagnoses run during this session.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Most Probable Disease</th>
+            <th>Recommended Action / Cure</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody">
+          </tbody>
+      </table>
+    </div>
+
+    <script>
+      // Fetch the data from our new API endpoint when the page loads
+      document.addEventListener("DOMContentLoaded", () => {
+          fetch("http://localhost:8000/api/patients")
+              .then(res => res.json())
+              .then(data => {
+                  let tbody = document.getElementById("reportTableBody");
+                  
+                  if (data.length === 0) {
+                      tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No patients diagnosed yet.</td></tr>";
+                      return;
+                  }
+
+                  data.forEach(patient => {
+                      let tr = document.createElement("tr");
+                      tr.innerHTML = `
+                          <td><strong>${patient.id}</strong></td>
+                          <td>${patient.age}</td>
+                          <td>${patient.gender}</td>
+                          <td style="color:#ef4444; font-weight:bold;">${patient.disease}</td>
+                          <td><small>${patient.cure}</small></td>
+                      `;
+                      tbody.appendChild(tr);
+                  });
+              })
+              .catch(err => {
+                  console.error("Error fetching report:", err);
+                  document.getElementById("reportTableBody").innerHTML = "<tr><td colspan='5' style='color:red;'>Error loading data. Is the server running?</td></tr>";
+              });
+      });
+    </script>
+  </body>
+</html>
